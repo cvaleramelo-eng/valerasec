@@ -1,0 +1,253 @@
+{
+  "_note": "Single source of truth for the site. Every fact here comes from resume.pdf or was confirmed by Cristopher. Never add client names or a client's security vendors.",
+  "person": {
+    "name": "Cristopher Valera",
+    "fullName": "Cristopher Valera Melo",
+    "location": "Dominican Republic, remote",
+    "email": "crisvaleramelo@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/cristopher-valera-melo-97ab13226",
+    "cv": "resume-web.pdf",
+    "photo": null,
+    "photoAlt": "Cristopher Valera"
+  },
+  "facts": [
+    {
+      "label": "Current role",
+      "value": "SOC analyst L3 at an MSSP"
+    },
+    {
+      "label": "Platforms",
+      "value": "Stellar Cyber, SentinelOne"
+    },
+    {
+      "label": "Based in",
+      "value": "Dominican Republic, remote"
+    },
+    {
+      "label": "Languages",
+      "value": "Spanish and English"
+    }
+  ],
+  "about": {
+    "heading": "About me",
+    "statement": "I went from SOC analyst L1 to L3 in under two years. Today I handle incidents end to end across client tenants in banking, energy, aviation, logistics and government, often as the only analyst on shift.",
+    "accent": "end to end",
+    "body": "I tune detections on Stellar Cyber Open XDR and SentinelOne Singularity so they stop firing on normal business traffic and keep catching what matters. I write and present the investigation reports clients read, in English and Spanish."
+  },
+  "experience": [
+    {
+      "id": "hyperprotect",
+      "heading": "SOC analyst L3 at Hyperprotect",
+      "employer": "Hyperprotect (HyperSync LLC)",
+      "place": "Belfast, Northern Ireland, UK (remote)",
+      "roles": [
+        {
+          "title": "SOC Analyst L3",
+          "dates": "Jun 2026 to present"
+        }
+      ],
+      "open": true,
+      "points": [
+        "Own security incidents from detection to closure across multiple client tenants, including as the sole analyst on shift: triage, investigation, containment and client communication.",
+        "Triage and investigate escalated alerts in Stellar Cyber Open XDR and SentinelOne Singularity, reaching true or false positive verdicts and root cause with MITRE ATT&CK.",
+        "Design and implement detection tuning across platforms (network and login anomaly, exploit and ransomware-behaviour detections), cutting false positives while keeping detection coverage.",
+        "Assess EDR exclusion requests for business applications and data pipelines, weighing operational need against risk.",
+        "Contain and remediate endpoints through SentinelOne, and investigate phishing through header and .eml analysis.",
+        "Raise and manage incident tickets in ManageEngine ServiceDesk Plus MSP, keeping clients informed until closure.",
+        "Write client-facing investigation summaries with next steps, and help prepare and present team reports."
+      ]
+    },
+    {
+      "id": "bigfive",
+      "heading": "SOC analyst L1 and L2 at Bigfive",
+      "employer": "Bigfive",
+      "place": "Santo Domingo, Dominican Republic (hybrid)",
+      "roles": [
+        {
+          "title": "Security Operations Analyst L2",
+          "dates": "May 2026 to Jun 2026"
+        },
+        {
+          "title": "SOC Analyst L1",
+          "dates": "Jan 2025 to May 2026"
+        }
+      ],
+      "open": true,
+      "points": [
+        "Monitored and triaged 60+ alerts per shift from SIEM and EDR/XDR platforms (Microsoft Sentinel, Stellar Cyber, SentinelOne, Defender XDR), covering malware, ransomware, phishing and fileless activity.",
+        "Investigated alerts, incidents and IOCs to find attack patterns and root causes with MITRE ATT&CK.",
+        "Refined SIEM and EDR detection rules, thresholds and correlation logic to cut false positives, and optimised hunting queries, cutting response time by 25%.",
+        "Contained and remediated compromised endpoints, escalated confirmed incidents to the CSIRT, and briefed stakeholders and management with investigation summaries and trend reports."
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "login-anomaly",
+      "title": "Tuned a login-anomaly rule without switching it off",
+      "sector": "Energy",
+      "problem": "A login-anomaly rule on an energy-sector tenant was noisy.",
+      "did": "Traced 100% of the alert stream to the client's cloud proxy egress ranges (ASNs).",
+      "outcome": "Implemented a precise suppression instead of disabling the rule, preserving coverage.",
+      "metrics": {
+        "before": null,
+        "after": null,
+        "unit": "alerts",
+        "note": null
+      }
+    },
+    {
+      "id": "uncommon-app",
+      "title": "Closed 37 false positives before writing the tuning",
+      "sector": "Aviation",
+      "problem": "An uncommon-application rule on an aviation-sector tenant raised false positives.",
+      "did": "Validated and closed a batch of 37 false-positive alerts before building the tuning.",
+      "outcome": "The tuning was built on confirmed false positives.",
+      "metrics": {
+        "before": null,
+        "after": null,
+        "unit": "alerts",
+        "note": null
+      }
+    },
+    {
+      "id": "hunting",
+      "title": "Cut response time by a quarter with better hunting queries",
+      "sector": "Multi-client SOC",
+      "problem": "60+ alerts per shift across SIEM and EDR/XDR platforms.",
+      "did": "Refined rules, thresholds and correlation logic, and optimised the hunting queries.",
+      "outcome": "Response time dropped by 25%.",
+      "metrics": {
+        "before": null,
+        "after": null,
+        "unit": "alerts",
+        "note": null
+      }
+    },
+    {
+      "id": "sole-responder",
+      "title": "Handled incidents alone, from first alert to closure",
+      "sector": "Banking, energy, aviation, logistics, government",
+      "problem": "Incidents on shifts with no second analyst.",
+      "did": "Triage, investigation, SentinelOne containment, the ticket and client updates, then a written summary with next steps.",
+      "outcome": "Each incident closed with the client informed throughout.",
+      "metrics": {
+        "before": null,
+        "after": null,
+        "unit": "alerts",
+        "note": null
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "siem",
+      "group": "SIEM and XDR",
+      "items": [
+        "Stellar Cyber Open XDR",
+        "Microsoft Sentinel"
+      ]
+    },
+    {
+      "id": "edr",
+      "group": "EDR and security tools",
+      "items": [
+        "SentinelOne Singularity",
+        "Microsoft Defender XDR",
+        "Palo Alto Cortex",
+        "Kaspersky",
+        "Cisco Umbrella"
+      ]
+    },
+    {
+      "id": "ir",
+      "group": "Incident response",
+      "items": [
+        "Triage",
+        "Investigation",
+        "Containment",
+        "Remediation",
+        "Escalation",
+        "Client reporting"
+      ]
+    },
+    {
+      "id": "detection",
+      "group": "Detection engineering",
+      "items": [
+        "Detection tuning",
+        "False-positive reduction",
+        "EDR exclusion management",
+        "Threat hunting"
+      ]
+    },
+    {
+      "id": "analysis",
+      "group": "Frameworks and analysis",
+      "items": [
+        "MITRE ATT&CK",
+        "Windows event logs",
+        "Endpoint telemetry",
+        "Network logs",
+        "Phishing analysis"
+      ]
+    },
+    {
+      "id": "itsm",
+      "group": "Ticketing",
+      "items": [
+        "ManageEngine ServiceDesk Plus MSP"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Practical Windows Forensic Analyst (PWFA)",
+      "issuer": "Blue Cape Security",
+      "date": "In progress"
+    },
+    {
+      "name": "Security Analyst Level 1 (SAL1)",
+      "issuer": "TryHackMe",
+      "date": "Nov 2026"
+    },
+    {
+      "name": "Certified Phishing Prevention Specialist",
+      "issuer": "Hack & Fix",
+      "date": "Dec 2025"
+    },
+    {
+      "name": "Palo Alto Networks Certified Security Operations Professional",
+      "issuer": "Palo Alto Networks",
+      "date": "Nov 2025"
+    },
+    {
+      "name": "Certified Cyber Security Analyst (C3SA)",
+      "issuer": "Cyberwarfare Labs",
+      "date": "Dec 2024"
+    }
+  ],
+  "training": [
+    "Kaspersky Incident Response (2025) and Malware Analysis",
+    "Microsoft Learn: Defender XDR and Sentinel Analytics (2025)",
+    "Cisco IT Essentials and Cybersecurity Essentials",
+    "INFOTEP Cybersecurity Support"
+  ],
+  "education": [
+    {
+      "school": "Instituto Tecnológico de las Américas (ITLA)",
+      "degree": "Associate degree in Cybersecurity",
+      "dates": "Jan 2022 to Jan 2025"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Spanish",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Advanced professional"
+    }
+  ]
+}

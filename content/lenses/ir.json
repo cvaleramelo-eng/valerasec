@@ -1,0 +1,28 @@
+{
+  "id": "ir",
+  "label": "Incident Response",
+  "short": "IR",
+  "role": "incident responder",
+  "summary": "I own security incidents from first alert to closure: investigation, endpoint containment in SentinelOne, client updates and the written report with next steps.",
+  "caseOrder": [
+    "sole-responder",
+    "login-anomaly",
+    "hunting",
+    "uncommon-app"
+  ],
+  "skillOrder": [
+    "ir",
+    "edr",
+    "analysis",
+    "siem",
+    "detection",
+    "itsm"
+  ],
+  "highlightSkills": [
+    "Containment",
+    "Remediation",
+    "Client reporting",
+    "SentinelOne Singularity",
+    "Phishing analysis"
+  ]
+}

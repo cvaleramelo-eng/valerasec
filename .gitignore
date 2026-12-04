@@ -1,0 +1,7 @@
+# Original CV contains phone/city - only resume-web.pdf is published
+resume.pdf
+node_modules/
+
+# build and check output from the design kit
+.taste-skill/
+shots/

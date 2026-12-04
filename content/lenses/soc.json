@@ -1,0 +1,28 @@
+{
+  "id": "soc",
+  "label": "SOC",
+  "short": "SOC",
+  "role": "SOC analyst L3",
+  "summary": "I triage, investigate and close security incidents for an MSSP across client tenants, often as the only analyst on shift, on Stellar Cyber and SentinelOne.",
+  "caseOrder": [
+    "sole-responder",
+    "hunting",
+    "login-anomaly",
+    "uncommon-app"
+  ],
+  "skillOrder": [
+    "siem",
+    "edr",
+    "ir",
+    "analysis",
+    "detection",
+    "itsm"
+  ],
+  "highlightSkills": [
+    "Stellar Cyber Open XDR",
+    "SentinelOne Singularity",
+    "Triage",
+    "Investigation",
+    "MITRE ATT&CK"
+  ]
+}

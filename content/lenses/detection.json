@@ -1,0 +1,28 @@
+{
+  "id": "detection",
+  "label": "Detection Engineering",
+  "short": "Detection",
+  "role": "detection engineer",
+  "summary": "I tune detections across Stellar Cyber and SentinelOne so they stop firing on normal business traffic while keeping coverage, starting from the root cause of every noisy rule.",
+  "caseOrder": [
+    "login-anomaly",
+    "uncommon-app",
+    "hunting",
+    "sole-responder"
+  ],
+  "skillOrder": [
+    "detection",
+    "siem",
+    "analysis",
+    "edr",
+    "ir",
+    "itsm"
+  ],
+  "highlightSkills": [
+    "Detection tuning",
+    "False-positive reduction",
+    "EDR exclusion management",
+    "Threat hunting",
+    "MITRE ATT&CK"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "_note": "Lenses shown in the 'View as' switch, in order. A lens file not listed here still loads with ?for=<id>, it just has no button.",
+  "default": "soc",
+  "toggle": ["soc", "detection", "ir"]
+}
