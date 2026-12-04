@@ -140,14 +140,55 @@ art/philosophy.md     the algorithmic philosophy behind the background
 content/resume.json   all content
 content/lenses/       one file per lens, plus index.json (default lens and the switch's order)
 assets/               the design kit (tasteskill): system styles, motion, layout, diagrams; do not edit
+assets/fonts/         self-hosted Pixelify Sans and JetBrains Mono (woff2) with their OFL licences
 resume-web.pdf        the CV people download (no phone number)
 share.jpg, favicon.svg
 ```
 
+## Fonts
+
+Headings (the hero's name and role, section titles, the wordmark) use **Pixelify Sans**; everything
+else uses **JetBrains Mono**. Both are under the SIL Open Font License and are self-hosted in
+`assets/fonts/` (`fonts.css` declares them; the licence texts sit beside the files).
+
+Pixelify Sans is drawn on a grid of 11 font pixels to the em, so it only renders crisp at sizes that
+are multiples of 11px (22, 33, 44 … 132) with `line-height: 1`. Keep to those steps when you change a
+heading size in `css/site.css`; the sizes there step by breakpoint instead of scaling smoothly for the
+same reason.
+
+## Security
+
+GitHub Pages cannot send HTTP headers, so the protections live in the pages and the code:
+
+- **Content Security Policy** (a `<meta http-equiv>` tag at the top of `index.html` and
+  `art/index.html`): scripts run only from this site, from the one pinned p5.js file, and, on the main
+  page, the two short inline scripts in `<head>`, each allowed by its SHA-256 hash. Injected scripts,
+  inline event handlers and scripts from other sites are refused; there are no forms, frames, plugins
+  or workers to allow. **If you change either inline `<script>` in `index.html`, its hash changes**
+  and the browser blocks it until you update the hash in the policy. To get the new hash:
+
+  ```bash
+  python -c "import re,hashlib,base64;s=open('index.html',encoding='utf-8').read();[print(base64.b64encode(hashlib.sha256(b.encode()).digest()).decode()) for b in re.findall(r'<script>(.*?)</script>',s,re.S)]"
+  ```
+
+- **Subresource integrity**: p5.js loads from jsDelivr with an `integrity` hash, so a changed file on
+  the CDN is refused. Update the version and the hash together.
+- **Escaped content**: `js/main.js` escapes every value from the JSON files before it becomes HTML.
+  Link and image addresses pass an allowlist: the CV and photo must be files on this site, the email an
+  address, and LinkedIn an `https://linkedin.com` URL. Anything else is dropped and logged in the console.
+- **Lens names** (`?for=`) are checked against `[a-z0-9-]` before they are used in a file path.
+- **Referrer policy**: other sites see only `https://valerasec.tech`, never the lens in the address.
+- **Personal data**: `resume.pdf` (with the phone number) is git-ignored; only `resume-web.pdf` is
+  published. Everything in `content/` is public once deployed.
+- On GitHub: tick **Enforce HTTPS** under Settings → Pages once the domain is verified.
+
+`serve.json` only affects the local preview (`npx serve`): it adds the trailing slash to `/art`, as
+GitHub Pages does.
+
 ## Privacy and accessibility
 
-- No analytics, cookies or trackers. The page loads two outside files: the Schibsted Grotesk font
-  from Google Fonts, and p5.js from jsDelivr (pinned to 1.11.3 with a subresource integrity hash).
+- No analytics, cookies or trackers. The fonts are self-hosted; the only outside file is p5.js from
+  jsDelivr (pinned to 1.11.3 with a subresource integrity hash).
 - Fully usable by keyboard: a skip link, visible focus, and buttons for the lens switch and the
   experience folds.
 - `prefers-reduced-motion` is respected: the background draws one still frame and lens changes

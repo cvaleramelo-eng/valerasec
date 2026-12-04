@@ -12,6 +12,22 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const $ = (sel, root = document) => root.querySelector(sel);
+
+/* ------------------------------------------------------------ URL allowlists
+   Every link and image address from the JSON passes one of these before it reaches the page, so a
+   mistyped or tampered value ("javascript:...", "data:...", a mailto with extra headers) is dropped
+   instead of becoming a clickable script. */
+// a file on this site: a relative path, no scheme, no "//" host, no ".." step out of the site
+const SAFE_PATH = /^(?!.*\.\.)(?![a-z][a-z0-9+.-]*:)(?!\/\/)[\w\-./]+$/i;
+const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+function safeLocal(path) { return typeof path === 'string' && SAFE_PATH.test(path) ? path : null; }
+function safeHttps(url, hosts) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && (!hosts || hosts.includes(u.hostname)) ? u.href : null;
+  } catch { return null; }
+}
+function safeMailto(email) { return typeof email === 'string' && EMAIL.test(email) ? `mailto:${email}` : null; }
 const slot = (name) => $(`[data-slot="${name}"]`);
 
 async function getJSON(url) {
@@ -57,14 +73,18 @@ function renderAbout(R) {
   if (a.accent && a.statement.includes(a.accent)) text = text.replace(esc(a.accent), `<strong>${esc(a.accent)}</strong>`);
   slot('statement').innerHTML = text;
   // the portrait slot: set "photo": "photo.jpg" in resume.json and the About section shows it
-  if (R.person.photo) {
+  const photo = safeLocal(R.person.photo);
+  if (photo) {
     const wrap = slot('about');
     wrap.classList.add('about--photo');
     const fig = document.createElement('figure');
     fig.className = 'about__photo frame frame--photo';
-    fig.innerHTML = `<img class="frame__img" src="${esc(R.person.photo)}" alt="${esc(R.person.photoAlt || R.person.name)}" loading="lazy" data-source="client" data-subject="portrait">`;
+    const img = document.createElement('img');
+    Object.assign(img, { className: 'frame__img', src: photo, alt: R.person.photoAlt || R.person.name, loading: 'lazy' });
+    img.dataset.source = 'client'; img.dataset.subject = 'portrait';
+    fig.append(img);
     wrap.append(fig);
-  }
+  } else if (R.person.photo) console.warn('main.js: "photo" must be a file on this site, like photo.jpg');
 }
 
 function xpHTML(list) {
@@ -182,9 +202,13 @@ function renderLensSwitch(index, lenses, current) {
 }
 
 function bindContacts(R) {
-  document.querySelectorAll('[data-bind="cv"]').forEach((a) => a.setAttribute('href', R.person.cv));
-  document.querySelectorAll('[data-bind="email"]').forEach((a) => { a.href = `mailto:${R.person.email}`; a.textContent = R.person.email; });
-  document.querySelectorAll('[data-bind="linkedin"]').forEach((a) => { a.href = R.person.linkedin; });
+  // a value that fails its allowlist leaves the address written in index.html in place
+  const cv = safeLocal(R.person.cv), mail = safeMailto(R.person.email);
+  const linkedin = safeHttps(R.person.linkedin, ['www.linkedin.com', 'linkedin.com']);
+  if (cv) document.querySelectorAll('[data-bind="cv"]').forEach((a) => a.setAttribute('href', cv));
+  if (mail) document.querySelectorAll('[data-bind="email"]').forEach((a) => { a.href = mail; a.textContent = R.person.email; });
+  if (linkedin) document.querySelectorAll('[data-bind="linkedin"]').forEach((a) => { a.href = linkedin; });
+  if (!cv || !mail || !linkedin) console.warn('main.js: a contact address in resume.json was rejected (cv must be a file on this site, email an address, linkedin an https linkedin.com URL)');
 }
 
 /* ------------------------------------------------------------ diagrams (assets/diagrams reads data-diagram) */

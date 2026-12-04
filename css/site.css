@@ -134,3 +134,86 @@
 
 /* ------------------------------------------------ contact */
 .contact__line { margin-top: var(--s-3); max-width: 52ch; }
+
+/* ================================================ typography: Pixelify Sans and JetBrains Mono
+   The owner's choice overrides the dealt pairing. Pixelify Sans draws on a grid of 11 font pixels to
+   the em, so it renders crisp only at sizes that are multiples of 11px (each font pixel = whole CSS
+   pixels) with line-height 1; every pixel size below is one of 22, 33, 44, 55, 66, 77, 88, 99, 110,
+   121, 132 and steps by breakpoint (never fluid). The pixel face is kept to the hero's name and role,
+   the section titles, the wordmark and the closing title; everything else is JetBrains Mono. */
+
+:root {
+  --t-body: 15px; --t-small: 13px; --t-label: 13px; --t-lead: 16px; --t-card: 16px; --t-h3: 18px;
+  --t-h2: 33px;
+}
+@media (min-width: 640px)  { :root { --t-lead: 17px; --t-card: 17px; } }
+@media (min-width: 1024px) { :root { --t-body: 16px; --t-small: 14px; --t-lead: 18px; --t-card: 18px; --t-h3: 20px; --t-h2: 44px; } }
+
+body { font-feature-settings: "calt" 1, "liga" 0; line-height: 1.6; letter-spacing: 0; }
+p, li, dd { line-height: 1.6; }
+@media (min-width: 1024px) { body, p, li, dd { line-height: 1.65; } }
+.hero__lead, .t-lead { line-height: 1.6; letter-spacing: -0.01em; }
+
+/* the pixel face: whole-pixel sizes, line-height 1, no tracking, no synthesized weight, no hyphens */
+h1, h2, .nav__logo, .close__word {
+  font-family: var(--font-display); font-weight: 400; letter-spacing: 0; line-height: 1;
+  font-synthesis: none; hyphens: manual; -webkit-hyphens: manual; text-rendering: optimizeSpeed;
+}
+h2 { font-size: var(--t-h2); }
+h2 .muted { color: var(--muted); }
+.nav__logo { font-size: 22px; }
+@media (max-width: 639px) { .nav__logo { font-size: 22px; } }
+/* the small labels styled as h2 (About's "About Cristopher") stay in the mono label style */
+h2.t-label { font-family: var(--font-text); font-size: var(--t-label); line-height: 1.4; font-weight: 500; text-rendering: auto; }
+
+/* h3 and below are part of the reading text: the mono face */
+h3, h4, .t-card { font-family: var(--font-text); font-weight: 500; letter-spacing: 0; line-height: 1.35; }
+.xp__head, .case__title { font-family: var(--font-text); font-weight: 500; font-size: var(--t-h3); letter-spacing: -0.01em; line-height: 1.35; }
+.case__title { max-width: 30ch; }
+
+/* the hero's name and role: the widest line ("detection engineer") is 9.62em, so each step is the
+   largest multiple of 11 that fits the .wrap at that width (gutters 24 / 48 / 80px) */
+.hero--word h1 { font-size: 33px; line-height: 1; }                        /* phone: one line each from 366px; under it words wrap, never overflow */
+@media (min-width: 472px)  { .hero--word h1 { font-size: 44px; } }
+@media (min-width: 577px)  { .hero--word h1 { font-size: 55px; } }
+@media (min-width: 731px)  { .hero--word h1 { font-size: 66px; } }
+@media (min-width: 837px)  { .hero--word h1 { font-size: 77px; } }
+@media (min-width: 1024px) { .hero--word h1 { font-size: 88px; } }
+@media (min-width: 1112px) { .hero--word h1 { font-size: 99px; } }
+@media (min-width: 1218px) { .hero--word h1 { font-size: 110px; } }
+@media (min-width: 1324px) { .hero--word h1 { font-size: 121px; } }
+@media (min-width: 1430px) { .hero--word h1 { font-size: 132px; } }
+/* the underline is one font pixel thick and runs unbroken under descenders, like a pixel bar */
+.role { display: block; width: fit-content; text-decoration-thickness: calc(1em / 11); text-underline-offset: calc(2em / 11); text-decoration-skip-ink: none; }
+
+/* the hero's line under the name: mono, a step smaller than the kit's grotesk size */
+.hero { --ly-lead: 15px; }
+@media (min-width: 640px)  { .hero { --ly-lead: 16px; } }
+@media (min-width: 1024px) { .hero { --ly-lead: 18px; } }
+.hero .hero__lead { line-height: 1.65; max-width: 46ch; }
+
+/* the About statement: large mono, not the pixel face */
+#about .mo-wh__text { font-family: var(--font-text); font-weight: 400; letter-spacing: -0.02em; line-height: 1.35; font-size: 22px; max-width: 46ch; }
+@media (min-width: 640px)  { #about .mo-wh__text { font-size: 28px; } }
+@media (min-width: 1024px) { #about .mo-wh__text { font-size: 34px; } }
+
+/* controls in mono */
+.btn { font-family: var(--font-text); font-weight: 500; letter-spacing: 0; font-size: 15px; }
+.nav__link { font-family: var(--font-text); font-size: 14px; letter-spacing: 0; }
+.lens__btn, .xp__toggle { font-family: var(--font-text); }
+.hero__facts dd { font-weight: 500; }
+
+/* the mono face is wider than the dealt grotesk: up to 1279px the experience duties and the case steps
+   stack full width instead of sharing two narrow columns, so the sections hold their screens */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .xp__points > li:nth-child(n) { grid-column: 1 / -1; }
+  .xp__points { gap: var(--s-2); }
+  .case__head, .case__steps, .case__metrics { grid-column: 1 / -1; }
+  .case__steps { margin-top: var(--s-3); grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .cases { gap: var(--s-6); }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .skills > .dg-box { min-height: 300px; margin-top: var(--s-5); } }
+@media (max-width: 639px) {
+  .certs > li { padding-block: var(--s-3); }
+  .edu { gap: var(--s-5); }
+}

@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- security (GitHub Pages cannot send headers, so the policy is a meta tag): scripts only from this site, the
+     pinned p5.js file (also checked by its integrity hash) and the two inline lines below by their SHA-256 hash.
+     Changing either inline script changes its hash: update it here (README, "Security"). -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js 'sha256-tLacyvDXM7iOBdrKicHZHGDOpIjXw5dTwO25l/lTFaI=' 'sha256-1bYHHe3SE5ji7T/2HhIPPaOd3hoICy83QpaTDL+iRYk='; default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cristopher Valera: SOC analyst L3 and detection engineer</title>
 <meta name="description" content="SOC analyst L3 at an MSSP in the Dominican Republic, working remotely: incident handling, alert triage and detection tuning on Stellar Cyber and SentinelOne.">
 <meta property="og:type" content="profile">
@@ -19,9 +24,11 @@
 <link rel="canonical" href="https://valerasec.tech/">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<!-- fonts: self-hosted, overriding the dealt Schibsted Grotesk (the owner's choice): Pixelify Sans for headings,
+     JetBrains Mono for everything else, both OFL (assets/fonts/) -->
+<link rel="preload" href="assets/fonts/PixelifySans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -34,11 +41,12 @@
   --p-accent: #5ec4bf; --p-accent-ink: #0b0f12; --p-action: #5ec4bf; --p-action-ink: #0b0f12;
   --p-inv-bg: #e4ecee; --p-inv-surface: #d2dadc; --p-inv-ink: #0b0f12; --p-inv-muted: #53595c;
   --p-inv-accent: #0b0f12; --p-inv-accent-ink: #e4ecee; --p-inv-action: #0b0f12; --p-inv-action-ink: #e4ecee;
-  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
-  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-display: "Pixelify Sans", ui-monospace, monospace;
+  --font-text: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.042em;
+  --display-tracking: 0;
+  --display-tracking-xl: 0;
   --ly-scale: 0.98;
 }
 </style>
